@@ -1,0 +1,9 @@
+*
+!browser/package.json
+!browser/package-lock.json
+!browser/server.js
+!browser/public
+!service/epg.js
+!webos-app/logos
+!webos-app/js/logos.js
+!branding

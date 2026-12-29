@@ -1,0 +1,16 @@
+{
+  "name": "kabelbox-tv-browser",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KabelBox TV im Browser: FRITZ!Box-Sender per ffmpeg als HLS",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "hls.js": "1.5.20"
+  }
+}
