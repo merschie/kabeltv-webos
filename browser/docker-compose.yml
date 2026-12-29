@@ -1,0 +1,19 @@
+# Die FRITZ!Box schickt RTP per UDP an den Port, den der Server beim RTSP-SETUP nennt. Im Bridge-Netz käme
+# das nicht im Container an, deshalb network_mode: host. Der Server belegt dann direkt PORT auf dem Host.
+services:
+  kabelbox-tv:
+    container_name: kabelbox-tv
+    image: kabelbox-tv
+    build:
+      context: ..
+      dockerfile: browser/Dockerfile
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      FRITZBOX_HOST: 192.168.177.1
+      PORT: "8095"
+      MAX_STREAMS: "3"
+    volumes:
+      - ./data:/data
+    tmpfs:
+      - /tmp/kabelbox-hls:size=512m

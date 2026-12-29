@@ -79,6 +79,32 @@ ares-package webos-app service -o dist
 .\scripts\deploy.ps1
 ```
 
+## Browserversion (Docker)
+
+Im Ordner `browser/` liegt eine Version für jeden Browser (PC, Handy, Tablet), die als Docker-Container im Heimnetz läuft. Browser können weder RTSP noch MPEG-2 abspielen, deshalb startet der Server pro Sender ein ffmpeg, das den Stream der FRITZ!Box in HLS umwandelt:
+
+- H.264 mit Vollbildern wird nur umverpackt, Sender mit Halbbildern (SD) werden mit `yadif` entflochten und mit libx264 neu kodiert. Ton wird immer AAC.
+- Radio läuft nur als Ton.
+- Schauen mehrere Browser denselben Sender, teilen sie sich einen Tuner. Ohne Abrufe wird der Tuner nach 30 Sekunden frei, gleichzeitig laufen höchstens `MAX_STREAMS` Sender (Standard 3, einer der vier Tuner bleibt für den Programmführer und andere Geräte).
+- Der Programmführer kommt aus demselben Code wie bei der TV-App (`service/epg.js`) und wird in `/data/epg.json` zwischengespeichert.
+- Bedienung mit Maus, Touch oder Tastatur: Pfeil hoch/runter wechselt den Sender, Enter öffnet die Senderliste mit Programm, Ziffern springen zum Sender, `M` schaltet den Ton, `F` Vollbild. hls.js liegt im Image, Safari spielt HLS selbst.
+
+Einstellungen über Umgebungsvariablen: `FRITZBOX_HOST` (Standard `192.168.177.1`), `PORT` (`8080`), `DATA_DIR` (`/data`), `MAX_STREAMS` (`3`).
+
+Der Container braucht `network_mode: host`, weil die FRITZ!Box die RTP-Pakete per UDP an den Port schickt, den der Server beim RTSP-SETUP nennt. Gebaut wird aus der Repo-Wurzel:
+
+```bash
+docker compose -f browser/docker-compose.yml up -d --build
+```
+
+Auf dem Unraid-Server (ohne `docker compose`) baut `browser/deploy.sh` das Image direkt dort und startet den Container `kabelbox-tv` mit Appdata unter `/mnt/user/appdata/kabelbox-tv`. Erreichbar ist er dann unter <http://192.168.177.80:8095>.
+
+```bash
+browser/deploy.sh
+```
+
+Lokal ohne Docker (ffmpeg muss im Pfad liegen): `cd browser && npm install && npm start`.
+
 ## Demo-Modus
 
 Ohne FRITZ!Box (zum Beispiel für die Prüfer im LG Content Store) startet „Demo ansehen“ in den Einstellungen drei Test-Kanäle, einen SD-Kanal und ein Demo-Radio mit ausgedachtem Programmführer. Die Testbilder in `webos-app/demo/` sind selbst mit ffmpeg erzeugt (Testbild-Generatoren und Sinuston), es gibt also keine Lizenzfragen. Speichern in den Einstellungen beendet die Demo.

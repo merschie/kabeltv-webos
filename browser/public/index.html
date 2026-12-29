@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c101a">
+  <title>KabelBox TV</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="branding/icon-192.png">
+  <link rel="apple-touch-icon" href="branding/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="stage">
+    <video id="video" playsinline></video>
+
+    <!-- Radio -->
+    <div id="radio" class="hidden">
+      <img id="radio-logo" class="hidden" alt="">
+      <div class="radio-icon" id="radio-icon">&#9835;</div>
+      <div id="radio-name"></div>
+    </div>
+
+    <!-- Laden -->
+    <div id="status" class="hidden">
+      <img id="status-logo" class="hidden" alt="">
+      <div id="status-name" class="hidden"></div>
+      <div class="status-row"><div class="spinner"></div><div id="status-text"></div></div>
+    </div>
+
+    <!-- Fehler -->
+    <div id="error" class="hidden">
+      <div id="error-title"></div>
+      <div id="error-text"></div>
+      <button id="error-retry" type="button">Erneut versuchen</button>
+    </div>
+
+    <button id="unmute" class="hidden" type="button">&#128263; Ton einschalten</button>
+    <div id="numinput" class="hidden"></div>
+
+    <!-- Infoleiste und Bedienung -->
+    <div id="overlay">
+      <div id="infobar">
+        <div class="info-row">
+          <div id="info-num"></div>
+          <div id="info-name"></div>
+          <div id="info-list" class="badge"></div>
+          <div id="info-tuners" class="badge hidden"></div>
+          <div id="info-clock"></div>
+        </div>
+        <div id="info-epg" class="hidden">
+          <div class="epg-line"><span class="epg-time" id="info-now-time"></span><span id="info-now-title"></span></div>
+          <div class="progress"><div id="info-now-progress"></div></div>
+          <div class="epg-line next"><span class="epg-time" id="info-next-time"></span><span id="info-next-title"></span></div>
+        </div>
+      </div>
+      <div id="controls">
+        <button id="btn-list" type="button" title="Senderliste (Enter)" aria-label="Senderliste">&#9776;</button>
+        <button id="btn-prev" type="button" title="Sender zurück (Pfeil runter)" aria-label="Sender zurück">&#9660;</button>
+        <button id="btn-next" type="button" title="Sender weiter (Pfeil hoch)" aria-label="Sender weiter">&#9650;</button>
+        <span class="spacer"></span>
+        <button id="btn-mute" type="button" title="Ton aus/an (M)" aria-label="Ton aus oder an">&#128266;</button>
+        <input id="volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Lautstärke">
+        <button id="btn-fs" type="button" title="Vollbild (F)" aria-label="Vollbild">&#9974;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Senderliste mit Programm -->
+  <div id="channels" class="hidden">
+    <div class="channels-col">
+      <div class="channels-head">
+        <img class="brand" src="branding/icon-80.png" alt="">
+        <div id="tabs"></div>
+        <button id="channels-close" type="button" aria-label="Schließen">&#10005;</button>
+      </div>
+      <ul id="channel-list"></ul>
+      <div class="hint">&#8593;&#8595; Auswahl &nbsp; &#8592;&#8594; Liste &nbsp; Enter Abspielen &nbsp; Esc Schließen</div>
+    </div>
+    <div id="epg-detail">
+      <button id="epg-close" type="button" aria-label="Programm schließen">&#8592; Sender</button>
+      <h2 id="epg-channel"></h2>
+      <div id="epg-events"></div>
+    </div>
+  </div>
+
+  <script src="js/logos.js"></script>
+  <script src="vendor/hls.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
